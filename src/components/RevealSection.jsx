@@ -9,35 +9,48 @@ export default function RevealSection({ onEnter }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
+      // Automated smooth reveal when entering the section (no choppy scroll stops)
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 60%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      introTl
+        .fromTo('.teaser-block', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' })
+        .to('.teaser-block', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' }, '+=0.55')
+        .fromTo(
+          '.hands-backdrop',
+          { opacity: 0, scale: 0.96 },
+          { opacity: 1, scale: 1.06, duration: 0.9, ease: 'power2.out' },
+          '-=0.2'
+        )
+        .fromTo(
+          '.official-block',
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+          '-=0.55'
+        );
+
+      // Single smooth pin & exit transition
+      const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=165%',
-          scrub: 0.3,
+          end: '+=110%',
+          scrub: 0.6,
           pin: true,
           anticipatePin: 1,
-          fastScrollEnd: true,
           onEnter: () => onEnter?.(1.15),
           onEnterBack: () => onEnter?.(1.15),
         },
       });
 
-      tl.fromTo('.teaser-block', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1 })
-        .to('.teaser-block', { opacity: 0, y: -30, duration: 0.8 }, '+=0.4')
-        .fromTo(
-          '.hands-backdrop',
-          { opacity: 0, scale: 1 },
-          { opacity: 1, scale: 1.12, duration: 1.4, ease: 'power2.out' },
-          '-=0.3'
-        )
-        .fromTo(
-          '.official-block',
-          { opacity: 0, y: 35 },
-          { opacity: 1, y: 0, duration: 1 },
-          '-=0.7'
-        )
-        .to('.official-block, .hands-backdrop', { opacity: 0, duration: 0.8 }, '+=0.6');
+      scrollTl
+        .to('.hands-backdrop', { scale: 1.14, duration: 0.6, ease: 'none' }, 0)
+        .to('.official-block, .hands-backdrop', { opacity: 0, duration: 0.4, ease: 'power1.in' }, 0.6);
     }, sectionRef);
 
     return () => ctx.revert();

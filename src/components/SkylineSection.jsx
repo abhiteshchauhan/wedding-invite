@@ -16,32 +16,43 @@ export default function SkylineSection({ onEnter }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Automated smooth copy reveal & lightning flash on enter (avoids choppy scrubbed flicker)
+      const enterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 55%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      enterTl
+        .fromTo(
+          '.skyline-copy',
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' },
+          0.2
+        )
+        .to('.lightning-flash', { opacity: 0.75, duration: 0.08 }, 0.45)
+        .to('.lightning-flash', { opacity: 0.1, duration: 0.06 }, 0.53)
+        .to('.lightning-flash', { opacity: 0.6, duration: 0.08 }, 0.59)
+        .to('.lightning-flash', { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0.67);
+
+      // Single smooth searchlight sweep tied to scroll
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=175%',
-          scrub: 0.3,
+          end: '+=110%',
+          scrub: 0.6,
           pin: true,
           anticipatePin: 1,
-          fastScrollEnd: true,
           onEnter: () => onEnter?.(1.4),
           onEnterBack: () => onEnter?.(1.4),
         },
       });
 
-      tl.fromTo('.beam-left', { rotate: -34, opacity: 0 }, { rotate: 22, opacity: 0.75, duration: 1.5 }, 0)
-        .fromTo('.beam-right', { rotate: 34, opacity: 0 }, { rotate: -22, opacity: 0.75, duration: 1.5 }, 0)
-        .fromTo(
-          '.skyline-copy',
-          { opacity: 0, y: 24 },
-          { opacity: 1, y: 0, duration: 0.9 },
-          1.2
-        )
-        .to('.lightning-flash', { opacity: 0.9, duration: 0.08 }, 2.7)
-        .to('.lightning-flash', { opacity: 0.1, duration: 0.06 }, 2.78)
-        .to('.lightning-flash', { opacity: 0.75, duration: 0.08 }, 2.84)
-        .to('.lightning-flash', { opacity: 0, duration: 0.35 }, 2.92);
+      tl.fromTo('.beam-left', { rotate: -34, opacity: 0.2 }, { rotate: 22, opacity: 0.75, duration: 1 }, 0)
+        .fromTo('.beam-right', { rotate: 34, opacity: 0.2 }, { rotate: -22, opacity: 0.75, duration: 1 }, 0);
     }, sectionRef);
 
     return () => ctx.revert();

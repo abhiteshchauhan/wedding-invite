@@ -26,11 +26,11 @@ export default function App() {
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const lenis = new Lenis({
-      lerp: 0.12,
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
-      syncTouch: true,
+      wheelMultiplier: 0.55,
+      touchMultiplier: 0.75,
+      syncTouch: false,
     });
 
     lenis.on('scroll', ScrollTrigger.update);

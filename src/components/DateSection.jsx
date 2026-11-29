@@ -9,37 +9,40 @@ export default function DateSection({ onEnter }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Automated smooth date reveal (avoids choppy mobile blur scrubbing)
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 60%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      introTl
+        .fromTo('.date-sub-top', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' })
+        .fromTo(
+          '.date-main',
+          { opacity: 0, scale: 0.85, filter: 'blur(10px)' },
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.85, ease: 'power3.out' },
+          '-=0.3'
+        )
+        .fromTo('.date-sub-bottom', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, '-=0.45');
+
+      // Gentle scroll-tied hold & scale
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=125%',
-          scrub: 0.3,
+          end: '+=90%',
+          scrub: 0.6,
           pin: true,
           anticipatePin: 1,
-          fastScrollEnd: true,
           onEnter: () => onEnter?.(0.9),
           onEnterBack: () => onEnter?.(0.9),
         },
       });
 
-      tl.fromTo(
-        '.date-sub-top',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.7 }
-      )
-        .fromTo(
-          '.date-main',
-          { opacity: 0, scale: 0.75, filter: 'blur(12px)' },
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.2 },
-          '-=0.3'
-        )
-        .fromTo(
-          '.date-sub-bottom',
-          { opacity: 0, y: -15 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          '-=0.4'
-        );
+      tl.to('.date-main', { scale: 1.05, duration: 1, ease: 'none' });
     }, sectionRef);
 
     return () => ctx.revert();
