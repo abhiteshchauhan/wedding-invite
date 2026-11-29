@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MapPin } from 'lucide-react';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const EVENTS = [
   { num: '01', title: 'HALDI', details: '09 DEC • 4 PM • ATC CLUBHOUSE' },
@@ -24,7 +21,7 @@ function getRemaining() {
   };
 }
 
-export default function DetailsSection({ onOpenRsvp, onEnter }) {
+export default function DetailsSection({ onOpenRsvp, isActive }) {
   const sectionRef = useRef(null);
   const [timeLeft, setTimeLeft] = useState(getRemaining);
 
@@ -34,29 +31,28 @@ export default function DetailsSection({ onOpenRsvp, onEnter }) {
   }, []);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 70%',
-        onEnter: () => onEnter?.(0.6),
-        onEnterBack: () => onEnter?.(0.6),
-      });
+    if (!isActive) return;
 
-      gsap.from('.event-card', {
-        y: 36,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.16,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.events-grid',
-          start: 'top 80%',
-        },
-      });
+    if (sectionRef.current) {
+      sectionRef.current.scrollTop = 0;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.event-card',
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: 'power3.out',
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [onEnter]);
+  }, [isActive]);
 
   const countdownItems = [
     { label: 'DAYS', value: timeLeft.days },
@@ -74,7 +70,7 @@ export default function DetailsSection({ onOpenRsvp, onEnter }) {
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 flex min-h-dvh w-full flex-col items-center justify-center bg-gradient-to-b from-[#08080A] via-[#130306] to-[#08080A] px-5 py-24"
+      className="relative z-20 flex h-dvh w-full flex-col items-center overflow-y-auto bg-gradient-to-b from-[#08080A] via-[#130306] to-[#08080A] px-5 py-20 pb-28"
     >
       <div className="mx-auto w-full max-w-2xl text-center">
         <p className="shadow-text-crisp font-sans text-xs font-bold tracking-[0.45em] text-[#E11D2E]">
