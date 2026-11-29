@@ -23,9 +23,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.12,
       smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
+      syncTouch: true,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -37,7 +42,10 @@ export default function App() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const refreshId = requestAnimationFrame(() => ScrollTrigger.refresh());
+
     return () => {
+      cancelAnimationFrame(refreshId);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

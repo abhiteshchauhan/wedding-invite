@@ -13,9 +13,11 @@ export default function RevealSection({ onEnter }) {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=200%',
-          scrub: 1,
+          end: '+=165%',
+          scrub: 0.3,
           pin: true,
+          anticipatePin: 1,
+          fastScrollEnd: true,
           onEnter: () => onEnter?.(1.15),
           onEnterBack: () => onEnter?.(1.15),
         },

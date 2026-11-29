@@ -13,9 +13,11 @@ export default function DateSection({ onEnter }) {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=150%',
-          scrub: 1,
+          end: '+=125%',
+          scrub: 0.3,
           pin: true,
+          anticipatePin: 1,
+          fastScrollEnd: true,
           onEnter: () => onEnter?.(0.9),
           onEnterBack: () => onEnter?.(0.9),
         },

@@ -21,9 +21,11 @@ export default function HeroSection({ onEnter }) {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=130%',
-          scrub: 1,
+          end: '+=110%',
+          scrub: 0.3,
           pin: true,
+          anticipatePin: 1,
+          fastScrollEnd: true,
           onEnter: () => onEnter?.(0.35),
           onEnterBack: () => onEnter?.(0.35),
         },

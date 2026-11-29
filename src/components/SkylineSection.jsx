@@ -20,9 +20,11 @@ export default function SkylineSection({ onEnter }) {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=210%',
-          scrub: 1,
+          end: '+=175%',
+          scrub: 0.3,
           pin: true,
+          anticipatePin: 1,
+          fastScrollEnd: true,
           onEnter: () => onEnter?.(1.4),
           onEnterBack: () => onEnter?.(1.4),
         },
