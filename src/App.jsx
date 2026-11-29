@@ -112,19 +112,19 @@ export default function App() {
         />
       </div>
 
-      {/* Subtle Slide Navigation Controls */}
+      {/* Minimalistic Slide Navigation Controls */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-sm border border-red-900/50 bg-[#0C0C0F]/80 px-2.5 py-2 backdrop-blur-md"
+        className="fixed bottom-5 left-5 z-50 flex items-center gap-1 rounded-full bg-black/25 px-2 py-1.5 opacity-70 backdrop-blur-sm transition-opacity duration-300 hover:opacity-100"
       >
         <button
           type="button"
           onClick={prevSlide}
           disabled={currentSlide === 0}
           aria-label="Previous slide"
-          className="cursor-pointer p-1 text-neutral-300 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+          className="cursor-pointer p-0.5 text-neutral-400 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-3.5 w-3.5" />
         </button>
 
         <div className="flex items-center gap-1.5 px-1">
@@ -134,10 +134,10 @@ export default function App() {
               type="button"
               onClick={() => goToSlide(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+              className={`h-1 cursor-pointer rounded-full transition-all duration-300 ${
                 currentSlide === idx
-                  ? 'w-5 bg-[#E11D2E] shadow-[0_0_10px_rgba(225,29,46,0.9)]'
-                  : 'w-1.5 bg-neutral-600 hover:bg-neutral-400'
+                  ? 'w-3.5 bg-[#E11D2E] shadow-[0_0_8px_rgba(225,29,46,0.8)]'
+                  : 'w-1 bg-white/35 hover:bg-white/65'
               }`}
             />
           ))}
@@ -148,9 +148,9 @@ export default function App() {
           onClick={nextSlide}
           disabled={currentSlide === SLIDES.length - 1}
           aria-label="Next slide"
-          className="cursor-pointer p-1 text-neutral-300 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+          className="cursor-pointer p-0.5 text-neutral-400 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
         >
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-3.5 w-3.5" />
         </button>
       </div>
 
