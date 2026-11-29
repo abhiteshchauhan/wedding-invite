@@ -9,9 +9,10 @@ export default function MusicPlayer({ src = '/music.mp3' }) {
 
   const fadeInPlay = async () => {
     const audio = audioRef.current;
-    if (!audio || hasError) return;
+    if (!audio || hasError) return false;
 
     try {
+      audio.muted = false;
       audio.volume = 0;
       await audio.play();
       setIsPlaying(true);
@@ -24,27 +25,35 @@ export default function MusicPlayer({ src = '/music.mp3' }) {
         }
       };
       requestAnimationFrame(step);
+      return true;
     } catch {
-      // Autoplay blocked until next user gesture
+      // Browser blocked unmuted autoplay until first user gesture
       setIsPlaying(false);
+      return false;
     }
   };
 
   useEffect(() => {
-    const startOnFirstGesture = () => {
+    fadeInPlay();
+
+    const startOnFirstGesture = async () => {
       if (userPausedRef.current) return;
       if (audioRef.current && audioRef.current.paused) {
-        fadeInPlay();
+        const started = await fadeInPlay();
+        if (!started) return;
       }
       window.removeEventListener('pointerdown', startOnFirstGesture);
+      window.removeEventListener('touchstart', startOnFirstGesture);
       window.removeEventListener('keydown', startOnFirstGesture);
     };
 
     window.addEventListener('pointerdown', startOnFirstGesture, { passive: true });
+    window.addEventListener('touchstart', startOnFirstGesture, { passive: true });
     window.addEventListener('keydown', startOnFirstGesture, { passive: true });
 
     return () => {
       window.removeEventListener('pointerdown', startOnFirstGesture);
+      window.removeEventListener('touchstart', startOnFirstGesture);
       window.removeEventListener('keydown', startOnFirstGesture);
     };
   }, [hasError]);
