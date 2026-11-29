@@ -12,7 +12,8 @@ import RsvpModal from './components/RsvpModal';
 
 const SLIDES = [
   { id: 'hero', rain: 0.35 },
-  { id: 'reveal', rain: 1.15 },
+  { id: 'teaser', rain: 0.85 },
+  { id: 'official', rain: 1.15 },
   { id: 'skyline', rain: 1.4 },
   { id: 'date', rain: 0.9 },
   { id: 'details', rain: 0.6 },
@@ -93,17 +94,20 @@ export default function App() {
         <HeroSection isActive={currentSlide === 0} />
       </div>
       <div className={slideClass(1)}>
-        <RevealSection isActive={currentSlide === 1} />
+        <RevealSection isActive={currentSlide === 1} variant="teaser" />
       </div>
       <div className={slideClass(2)}>
-        <SkylineSection isActive={currentSlide === 2} />
+        <RevealSection isActive={currentSlide === 2} variant="official" />
       </div>
       <div className={slideClass(3)}>
-        <DateSection isActive={currentSlide === 3} />
+        <SkylineSection isActive={currentSlide === 3} />
       </div>
       <div className={slideClass(4)}>
+        <DateSection isActive={currentSlide === 4} />
+      </div>
+      <div className={slideClass(5)}>
         <DetailsSection
-          isActive={currentSlide === 4}
+          isActive={currentSlide === 5}
           onOpenRsvp={() => setRsvpOpen(true)}
         />
       </div>
