@@ -70,20 +70,18 @@ export default function App() {
   };
 
   const slideClass = (idx) =>
-    `fixed inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-      currentSlide === idx
-        ? 'z-20 opacity-100 scale-100 pointer-events-auto'
-        : idx < currentSlide
-          ? 'z-10 opacity-0 scale-105 pointer-events-none'
-          : 'z-10 opacity-0 scale-95 pointer-events-none'
+    `fixed inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${currentSlide === idx
+      ? 'z-20 opacity-100 scale-100 pointer-events-auto'
+      : idx < currentSlide
+        ? 'z-10 opacity-0 scale-105 pointer-events-none'
+        : 'z-10 opacity-0 scale-95 pointer-events-none'
     }`;
 
   return (
     <main
       onClick={handleStageClick}
-      className={`relative h-dvh w-full overflow-hidden bg-[#08080A] text-[#F3F4F6] ${
-        currentSlide < SLIDES.length - 1 ? 'cursor-pointer' : ''
-      }`}
+      className={`relative h-dvh w-full overflow-hidden bg-[#08080A] text-[#F3F4F6] ${currentSlide < SLIDES.length - 1 ? 'cursor-pointer' : ''
+        }`}
     >
       <AmbientCanvas intensityRef={rainIntensityRef} />
       <DynamicLighting />
@@ -134,11 +132,9 @@ export default function App() {
               type="button"
               onClick={() => goToSlide(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1 cursor-pointer rounded-full transition-all duration-300 ${
-                currentSlide === idx
-                  ? 'w-3.5 bg-[#E11D2E] shadow-[0_0_8px_rgba(225,29,46,0.8)]'
-                  : 'w-1 bg-white/35 hover:bg-white/65'
-              }`}
+                      ? 'w-3.5 bg-[#E11D2E] shadow-[0_0_8px_rgba(225,29,46,0.8)]'
+                      : 'w-1 bg-white/35 hover:bg-white/65'
+                  }`}
             />
           ))}
         </div>

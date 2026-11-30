@@ -3,8 +3,8 @@ import gsap from 'gsap';
 import { MapPin } from 'lucide-react';
 
 const EVENTS = [
-  { num: '01', title: 'HALDI', details: '09 DEC • 4 PM • ATC CLUBHOUSE' },
-  { num: '02', title: 'MEHENDI & SANGEET', details: '10 DEC • 4 PM • ATC CLUBHOUSE' },
+  { num: '01', title: 'HALDI', details: '10 DEC • 11 AM • ATC CLUBHOUSE' },
+  { num: '02', title: 'MEHENDI & SANGEET', details: '10 DEC • 5 PM • ATC CLUBHOUSE' },
   { num: '03', title: 'WEDDING', details: '11 DEC • 7 PM • BINDAL MALL' },
   { num: '04', title: 'RECEPTION', details: '13 DEC • 7 PM • ATC CLUBHOUSE' },
 ];
