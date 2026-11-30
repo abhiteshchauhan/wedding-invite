@@ -132,9 +132,11 @@ export default function App() {
               type="button"
               onClick={() => goToSlide(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-                      ? 'w-3.5 bg-[#E11D2E] shadow-[0_0_8px_rgba(225,29,46,0.8)]'
-                      : 'w-1 bg-white/35 hover:bg-white/65'
-                  }`}
+              className={`h-1 cursor-pointer rounded-full transition-all duration-300 ${
+                currentSlide === idx
+                  ? 'w-3.5 bg-[#E11D2E] shadow-[0_0_8px_rgba(225,29,46,0.8)]'
+                  : 'w-1 bg-white/35 hover:bg-white/65'
+              }`}
             />
           ))}
         </div>
